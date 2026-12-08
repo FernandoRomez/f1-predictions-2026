@@ -6,9 +6,9 @@ Inspirado en [mar-antaya/2025_f1_predictions](https://github.com/mar-antaya/2025
 
 ![Pronóstico de Abu Dabi 2026](results/2026_23_yas_marina.png)
 
-## Último pronóstico: GP de Abu Dabi, antes de la qualy
+## GP de Abu Dabi: pronóstico previo a la qualy
 
-Aún no hay parrilla: se actualizará después de la qualy.
+El pronóstico previo a la qualy dejaba a Antonelli como favorito; Hadjar hizo la pole.
 
 | Piloto | Equipo | Victoria | Podio |
 |---|---|---:|---:|
@@ -17,6 +17,8 @@ Aún no hay parrilla: se actualizará después de la qualy.
 | VER | red_bull | 25.0% | 68.9% |
 | NOR | mclaren | 11.7% | 50.4% |
 | PIA | mclaren | 1.4% | 13.0% |
+
+**Resultado real:** ganó Verstappen desde el 4.º puesto —el pronóstico le daba 25.0% y lo dejaba tercero—, con Piastri 2.º y Antonelli 3.º. Hadjar, desde la pole, acabó 8.º.
 
 ## Resultado anterior: GP de Qatar
 
@@ -43,20 +45,20 @@ Antes, en Brasil ganó Norris desde la pole y en Las Vegas, Verstappen desde la 
 
 ## Backtest
 
-Tabla del periodo 2025-2026 (46 carreras, tras la qualy). Esas carreras no se usaron en el ajuste de la configuración 2.2.0, pero sí se vieron al diseñar el modelo y al evaluar versiones anteriores, así que no son un test totalmente ciego. De México a Qatar 2026 son la excepción: se corrieron después de fijar la configuración.
+Tabla del periodo 2025-2026 (47 carreras, tras la qualy). Esas carreras no se usaron en el ajuste de la configuración 2.2.0, pero sí se vieron al diseñar el modelo y al evaluar versiones anteriores, así que no son un test totalmente ciego. De México a Abu Dabi 2026 son la excepción: se corrieron después de fijar la configuración.
 
 | Método | Log-loss | Brier | Ganador | Spearman |
 |---|---:|---:|---:|---:|
-| **Modelo con qualy** | **0.965** | **0.490** | 60.9% | **0.678** |
-| Solo parrilla | 1.209 | 0.538 | **67.4%** | 0.648 |
-| Modelo sin qualy | 1.605 | 0.755 | 39.1% | 0.604 |
-| Solo forma del piloto | 1.923 | 0.834 | 26.1% | 0.585 |
+| **Modelo con qualy** | **0.965** | **0.492** | 59.6% | **0.682** |
+| Solo parrilla | 1.254 | 0.553 | **66.0%** | 0.651 |
+| Modelo sin qualy | 1.599 | 0.755 | 38.3% | 0.610 |
+| Solo forma del piloto | 1.908 | 0.828 | 27.7% | 0.590 |
 
-En log-loss y Brier, menor es mejor. Con bootstrap pareado al 90%, el modelo con qualy supera a la parrilla en log-loss (diferencia -0.245, de -0.405 a -0.089). En ganadores y Brier la diferencia no es concluyente. El detalle está en `results/backtest*.csv`.
+En log-loss y Brier, menor es mejor. Con bootstrap pareado al 90%, el modelo con qualy supera a la parrilla en log-loss (diferencia -0.289, de -0.466 a -0.129). En ganadores y Brier la diferencia no es concluyente. El detalle está en `results/backtest*.csv`.
 
 ## Campeonato
 
-**Antonelli es campeón:** tras 22 de 23 carreras tiene 427 puntos, 111 más que Verstappen (316). Les siguen Russell (282), Hamilton (275) y Norris (274). En Abu Dabi solo se decide el resto de posiciones.
+**Antonelli es campeón:** cierra la temporada con 442 puntos, 101 más que Verstappen (341). Les siguen Russell (294), Norris (284) y Hamilton (283).
 
 `f1pred championship` escribe la probabilidad de título en `results/2026_championship.csv`. `title_lo` y `title_hi` miden el error de muestreo Monte Carlo, no la incertidumbre del modelo.
 
